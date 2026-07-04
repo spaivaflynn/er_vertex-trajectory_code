@@ -2,10 +2,6 @@ import pandas as pd
 import numpy as np
 from tqdm import tqdm #progressbar
 tqdm.pandas()
-import matplotlib.pyplot as plt
-import matplotlib.patches as pat
-from matplotlib_scalebar.scalebar import ScaleBar
-from mpl_toolkits.axes_grid1 import make_axes_locatable
 import os
 import scipy as sp
 from glob import glob

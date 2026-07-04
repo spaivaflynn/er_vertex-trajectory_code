@@ -985,6 +985,10 @@ def main():
     ridge_df['cheat_vertex'] = ridge_df.progress_apply(lambda x: x.spline[x.vertex_idx],axis=1)
     ridge_df['cheat_dist'] = ridge_df.progress_apply(lambda x: np.linalg.norm(x.truth_vertex-x.cheat_vertex),axis=1)
 
+    ridge_df['mid_ridge_point'] = ridge_df.progress_apply(lambda x: np.array([x.x_reversed[:int(len(x.x_reversed)/2)][-1],
+                                                                              x.y_reversed[:int(len(x.y_reversed)/2)][-1]]),axis=1)
+    ridge_df['mid_ridge_dir'] = ridge_df.progress_apply(lambda x: create_vector(x.ridge_vertex,x.mid_ridge_point),axis=1)
+
     # using the region around the predicted vertex determine direction
     epsilon_range = np.linspace(0,6/conversion_factor,100)
     energy_bins = ['truthE <= 6']
